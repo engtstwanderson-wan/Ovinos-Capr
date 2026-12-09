@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Rebanho Dorper</title><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#2e7d32"><link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🐑</text></svg>"><style>body{font-family:Arial;background:#e8f5e9;padding:10px;padding-bottom:90px;margin:0} .topo{background:#2e7d32;color:#fff;padding:12px;border-radius:12px;text-align:center} .resumo{display:flex;gap:6px;margin-top:8px} .resumo div{background:#fff;flex:1;text-align:center;padding:8px;border-radius:10px;font-size:12px;font-weight:bold} .grade{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:6px;margin-top:10px} .quad{background:#fff;border-radius:12px;padding:10px 4px;text-align:center;box-shadow:0 2px 5px #ccc;cursor:pointer;border:2px solid transparent} .quad .ico{font-size:26px;display:block} .quad b{font-size:12px;color:#333} .quad.on{border-color:#2e7d32;background:#e8f5e9} .card{background:#fff;padding:14px;border-radius:12px;margin-top:10px} input,select,button,textarea{width:100%;padding:12px;margin:6px 0;border-radius:8px;border:1px solid #ccc;font-size:16px} button{background:#2e7d32;color:#fff;border:none;font-weight:bold} table{width:100%;font-size:14px} th,td{border:1px solid #ddd;padding:6px;text-align:center} label{font-weight:bold;font-size:14px} .rodape{position:fixed;bottom:0;left:0;right:0;background:#fff;padding:10px;box-shadow:0 -2px 10px #aaa;display:flex;gap:8px;z-index:99} .rodape button{margin:0;padding:16px;font-size:17px} .rodape .btnSave{background:#1565c0} #aviso{background:#ffeb3b;padding:12px;border-radius:8px;text-align:center;font-weight:bold;display:none;margin-top:10px;font-size:16px} #btnInstalar{background:#ff8f00;display:none}</style></head><body>
+<div class="topo"><h1 style="margin:0;font-size:20px">🐑 REBANHO DORPER</h1><small id="ultimoSave">Pronto pra usar</small></div>
+<div id="aviso"></div>
+<button type="button" id="btnInstalar">📲 INSTALAR APLICATIVO NO CELULAR</button>
+<div class="resumo">
+<div>🐑 Total<br><b id="tot" style="font-size:18px">0</b></div>
+<div>♀ Fêmeas<br><b id="totF" style="font-size:18px;color:#d81b60">0</b></div>
+<div>♂ Machos<br><b id="totM" style="font-size:18px;color:#1565c0">0</b></div>
+<div>⭐ PO<br><b id="totPO" style="font-size:18px">0</b></div>
+<div>💰 Compras<br><b id="totValor" style="font-size:13px">R$ 0</b></div>
+</div>
+<div class="grade">
+<div class="quad on" id="q1"><span class="ico">🐑</span><b>+ ANIMAL</b></div>
+<div class="quad" id="q2"><span class="ico">📋</span><b>REBANHO</b></div>
+<div class="quad" id="q3"><span class="ico">💉</span><b>MANEJO</b></div>
+<div class="quad" id="q4"><span class="ico">💾</span><b>INFO</b></div>
+</div>
+<div id="cad" class="card"><h3>🐑 Cadastrar Animal</h3>
+<input id="brinco" placeholder="BRINCO Ex: 001">
+<input id="nome" placeholder="NOME Ex: Matriz 01">
+<select id="sexo"><option>Fêmea</option><option>Macho</option></select>
+<label>📅 DATA DE NASCIMENTO:</label><input id="nasc" type="date">
+<label>É PO?</label><select id="po"><option value="Não">Não - Comercial</option><option value="Sim">Sim - PO</option></select>
+<label>ORIGEM:</label><select id="origem"><option>Nasceu na Fazenda</option><option>Comprado</option></select>
+<div id="boxCompra" style="display:none;background:#fff3e0;padding:10px;border-radius:8px;border:2px solid #ff8f00">
+<label>📅 DATA DA COMPRA:</label><input id="dcompra" type="date">
+<label>💰 VALOR DA COMPRA - R$:</label><input id="vcompra" type="number" placeholder="Ex: 850">
+<input id="quem" placeholder="DE QUEM COMPROU?"></div>
+<label>👩 BRINCO DA MÃE:</label><input id="mae" placeholder="Ex: 001">
+<label>👨 BRINCO DO PAI:</label><input id="pai" placeholder="Ex: 004">
+<input id="peso" type="number" placeholder="PESO kg">
+<button type="button" id="btnSalvar">✅ SALVAR ANIMAL</button></div>
+<div id="lista" class="card" style="display:none"><h3>📋 Rebanho</h3><input id="busca" placeholder="Buscar brinco..."><table><tr><th>Brinco</th><th>Nome / PO</th><th>Compra</th><th>Mãe / Pai</th></tr><tbody id="tb"></tbody></table>
+<button type="button" id="btnExcel">📋 COPIAR TUDO P/ EXCEL</button></div>
+<div id="man" class="card" style="display:none"><h3>💉 Manejo / Vacina / Vermífugo</h3>
+<input id="mbrinco" placeholder="BRINCO DO ANIMAL">
+<label>TIPO:</label><select id="mtipo"><option>Vermifugação</option><option>Vacina</option><option>Pesagem</option><option>Parto</option><option>Casqueamento</option></select>
+<div id="boxVerm" style="background:#e8f5e9;padding:10px;border-radius:8px"><label>💊 QUAL VERMÍFUGO?</label><select id="verm"><option>Ivomec</option><option>Albendazol</option><option>Closantel</option><option>Levamisol</option><option>Outro</option></select><input id="doseVerm" placeholder="DOSE - Ex: 5ml"></div>
+<div id="boxVac" style="display:none;background:#e3f2fd;padding:10px;border-radius:8px"><label>💉 QUAL VACINA?</label><select id="vac"><option>Clostridiose</option><option>Raiva</option><option>Ectima</option><option>Foot Rot</option><option>Outra</option></select><input id="doseVac" placeholder="DOSE - Ex: 2ml"></div>
+<label>📅 DATA DO MANEJO:</label><input id="mdata" type="date">
+<label>📅 PRÓXIMA DOSE:</label><input id="prox" type="date">
+<label>📝 OBSERVAÇÕES:</label><textarea id="mobs" placeholder="Ex: Estava magra..."></textarea>
+<button type="button" id="btnSalvarM">💉 SALVAR MANEJO</button><div id="hist"></div></div>
+<div id="save" class="card" style="display:none"><h3>💾 Salvar Informações</h3>
+<button type="button" id="btnBackup">⬇️ BAIXAR BACKUP</button>
+<button type="button" id="btnExcel2" style="background:#2e7d32">📋 COPIAR TUDO P/ EXCEL</button>
+<p id="msgSave" style="text-align:center;font-weight:bold;color:green"></p><div id="resumo"></div></div>
+<div class="rodape">
+<button type="button" class="btnSave" id="btnRodape">✅ SALVAR ANIMAL</button>
+<button type="button" id="btnNovo">🐑 + ANIMAL</button>
+</div>
+<script>
+var A=[]; var M=[];
+try{A=JSON.parse(localStorage.getItem('r')||'[]')}catch(e){A=[]}
+try{M=JSON.parse(localStorage.getItem('m')||'[]')}catch(e){M=[]}
+function el(id){return document.getElementById(id);}
+function guardar(){try{localStorage.setItem('r',JSON.stringify(A));localStorage.setItem('m',JSON.stringify(M));}catch(e){}}
+function mostraAviso(txt){var a=el('aviso');a.style.display='block';a.innerText=txt;setTimeout(function(){a.style.display='none'},4000);}
+function mostra(id){var cards=document.querySelectorAll('.card');for(var i=0;i<cards.length;i++) cards[i].style.display='none';el(id).style.display='block';var quads=document.querySelectorAll('.quad');for(var j=0;j<quads.length;j++) quads[j].classList.remove('on');var btn=el('btnRodape');if(id=='cad') btn.innerText='✅ SALVAR ANIMAL';else if(id=='man') btn.innerText='💉 SALVAR MANEJO';else btn.innerText='💾 SALVAR';window.scrollTo(0,0);listar();}
+function atualizarSave(){el('ultimoSave').innerText='Último salvamento: '+new Date().toLocaleString('pt-BR');}
+function salvar(){var brinco=el('brinco').value.trim();if(!brinco){alert('Falta preencher o BRINCO!');el('brinco').focus();return;}var o={b:brinco,n:el('nome').value,s:el('sexo').value,nasc:el('nasc').value,po:el('po').value,o:el('origem').value,dc:el('dcompra').value,v:el('vcompra').value,q:el('quem').value,mae:el('mae').value,pai:el('pai').value,peso:el('peso').value};A.push(o);guardar();atualizarSave();listar();el('brinco').value='';el('nome').value='';mostraAviso('✅ SALVO! Brinco '+o.b+' - Total agora: '+A.length+' animais');}
+function listar(){var f=el('busca').value.toLowerCase();var html='';for(var i=0;i<A.length;i++){var a=A[i];if(((a.b+a.n).toLowerCase().indexOf(f)==-1)) continue;html+='<tr><td><b>'+a.b+'</b></td><td>'+a.n+'<br>'+(a.s=='Fêmea'?'♀ Fêmea':'♂ Macho')+'<br>'+(a.po=='Sim'?'⭐ PO':'- Comercial')+'</td><td>'+(a.o=='Comprado'?'💰 R$ '+a.v+'<br>'+(a.dc||''):'🐑 Nasceu aqui')+'<br>Nasc: '+(a.nasc||'-')+'</td><td>👩 '+(a.mae||'-')+'<br>👨 '+(a.pai||'-')+'</td></tr>';}el('tb').innerHTML=html;el('tot').innerText=A.length;var fCount=0,mCount=0,poCount=0,valor=0;for(var j=0;j<A.length;j++){if(A[j].s=='Fêmea') fCount++;if(A[j].s=='Macho') mCount++;if(A[j].po=='Sim') poCount++;valor+=Number(A[j].v||0);}el('totF').innerText=fCount;el('totM').innerText=mCount;el('totPO').innerText=poCount;el('totValor').innerText='R$ '+valor;var h='';for(var k=0;k<M.length;k++){var m=M[k];h+='<div style="border:1px solid #ddd;padding:8px;border-radius:8px;margin:5px 0">🐑 <b>'+m.b+'</b> - '+m.t+'<br>'+(m.t=='Vermifugação'?'💊 '+m.verm+' - '+m.dose:'')+(m.t=='Vacina'?'💉 '+m.vac+' - '+m.dose:'')+'<br>📅 '+m.d+' | Próxima: '+(m.prox||'-')+'<br>📝 '+(m.obs||'-')+'</div>';}el('hist').innerHTML=h||'Nenhum manejo';el('resumo').innerHTML='<p>🐑 Total: <b>'+A.length+'</b> | ♀ Fêmeas: <b>'+fCount+'</b> | ♂ Machos: <b>'+mCount+'</b><br>💉 Manejos: <b>'+M.length+'</b></p>';}
+function salvarM(){var tipo=el('mtipo').value;var dose=tipo=='Vermifugação'?el('doseVerm').value:tipo=='Vacina'?el('doseVac').value:'';var m={b:el('mbrinco').value,t:tipo,verm:el('verm').value,vac:el('vac').value,dose:dose,d:el('mdata').value,prox:el('prox').value,obs:el('mobs').value};if(!m.b){alert('Falta o brinco');return;}M.push(m);guardar();atualizarSave();listar();el('mbrinco').value='';el('mobs').value='';mostraAviso('✅ MANEJO SALVO! Brinco '+m.b);}
+function copiarExcel(){var t="BRINCO;NOME;SEXO;PO;NASC;ORIGEM;VALOR;MAE;PAI\n";for(var i=0;i<A.length;i++){var a=A[i];t+=a.b+';'+a.n+';'+a.s+';'+a.po+';'+a.nasc+';'+a.o+';'+a.v+';'+a.mae+';'+a.pai+'\n';}try{navigator.clipboard.writeText(t)}catch(e){}alert('✅ COPIADO! Cola no Excel.');}
+function baixarBackup(){var dados=JSON.stringify({animais:A,manejos:M});var blob=new Blob([dados],{type:'text/plain'});var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='backup-rebanho.txt';a.click();alert('✅ BACKUP BAIXADO!');}
+el('q1').addEventListener('click',function(){mostra('cad');el('q1').classList.add('on');});
+el('q2').addEventListener('click',function(){mostra('lista');el('q2').classList.add('on');});
+el('q3').addEventListener('click',function(){mostra('man');el('q3').classList.add('on');});
+el('q4').addEventListener('click',function(){mostra('save');el('q4').classList.add('on');});
+el('btnSalvar').addEventListener('click',salvar);
+el('btnSalvarM').addEventListener('click',salvarM);
+el('btnRodape').addEventListener('click',function(){if(el('cad').style.display!='none') salvar();else if(el('man').style.display!='none') salvarM();else alert('✅ SALVO!');});
+el('btnNovo').addEventListener('click',function(){mostra('cad');});
+el('btnExcel').addEventListener('click',copiarExcel);
+el('btnExcel2').addEventListener('click',copiarExcel);
+el('btnBackup').addEventListener('click',baixarBackup);
+el('busca').addEventListener('input',listar);
+el('origem').addEventListener('change',function(){el('boxCompra').style.display=this.value=='Comprado'?'block':'none';});
+el('mtipo').addEventListener('change',function(){var t=this.value;el('boxVerm').style.display=t=='Vermifugação'?'block':'none';el('boxVac').style.display=t=='Vacina'?'block':'none';});
+listar();
+var deferredPrompt=null;
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferredPrompt=e;el('btnInstalar').style.display='block';});
+el('btnInstalar').addEventListener('click',function(){if(deferredPrompt){deferredPrompt.prompt();deferredPrompt.userChoice.then(function(){deferredPrompt=null;el('btnInstalar').style.display='none';});}else{alert('No Chrome, clica nos 3 pontinhos > Adicionar à tela inicial > Instalar');}});
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){});}
+</script></body></html>
